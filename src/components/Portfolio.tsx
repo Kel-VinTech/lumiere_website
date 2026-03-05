@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import projectBedroom from "@/assets/project-bedroom.jpg";
 import projectKitchen from "@/assets/project-kitchen.jpg";
 import projectLiving from "@/assets/project-living.jpg";
@@ -121,8 +122,8 @@ const Portfolio = () => {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="text-center mt-12"
         >
-          <a
-            href="#"
+          <Link
+            to="/portfolio"
             className="inline-flex items-center gap-2 text-foreground font-medium hover:text-gold transition-colors group"
           >
             View All Projects
@@ -130,7 +131,7 @@ const Portfolio = () => {
               size={18}
               className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
             />
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>

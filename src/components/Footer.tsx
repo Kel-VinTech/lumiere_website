@@ -1,18 +1,19 @@
 import { motion } from "framer-motion";
 import { Instagram, Facebook, Linkedin, ArrowUp } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const footerLinks = {
   company: [
-    { name: "About", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Portfolio", href: "#portfolio" },
-    { name: "Contact", href: "#contact" },
+    { name: "About", href: "/about" },
+    { name: "Services", href: "/services" },
+    { name: "Portfolio", href: "/portfolio" },
+    { name: "Contact", href: "/contact" },
   ],
   services: [
-    { name: "Residential Design", href: "#services" },
-    { name: "Commercial Spaces", href: "#services" },
-    { name: "Consultations", href: "#contact" },
-    { name: "Furniture Selection", href: "#services" },
+    { name: "Residential Design", href: "/services" },
+    { name: "Commercial Spaces", href: "/services" },
+    { name: "Consultations", href: "/contact" },
+    { name: "Furniture Selection", href: "/services" },
   ],
   social: [
     { name: "Instagram", icon: Instagram, href: "#" },
@@ -30,20 +31,18 @@ const Footer = () => {
     <footer className="bg-charcoal text-primary-foreground">
       <div className="container mx-auto px-6 lg:px-12 py-16 lg:py-20">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          {/* Brand */}
           <div className="lg:col-span-1">
-            <a href="#home" className="inline-block mb-6">
+            <Link to="/" className="inline-block mb-6">
               <span className="font-serif text-2xl font-semibold tracking-tight">
                 Lumière
               </span>
               <span className="text-gold text-xs uppercase tracking-[0.3em] font-sans font-medium ml-2">
                 Interiors
               </span>
-            </a>
+            </Link>
             <p className="text-primary-foreground/70 leading-relaxed mb-6">
               Creating timeless interior spaces that inspire and transform the way you live.
             </p>
-            {/* Social Links */}
             <div className="flex gap-4">
               {footerLinks.social.map((social) => (
                 <a
@@ -58,41 +57,38 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Company Links */}
           <div>
             <h4 className="font-serif text-lg font-medium mb-6">Company</h4>
             <ul className="space-y-4">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="text-primary-foreground/70 hover:text-gold transition-colors"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Services Links */}
           <div>
             <h4 className="font-serif text-lg font-medium mb-6">Services</h4>
             <ul className="space-y-4">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="text-primary-foreground/70 hover:text-gold transition-colors"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Newsletter */}
           <div>
             <h4 className="font-serif text-lg font-medium mb-6">Newsletter</h4>
             <p className="text-primary-foreground/70 mb-4">
@@ -114,7 +110,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-primary-foreground/50 text-sm">
             © {new Date().getFullYear()} Lumière Interiors. All rights reserved.

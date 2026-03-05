@@ -9,6 +9,7 @@ import projectKitchen from "@/assets/project-kitchen.jpg";
 import projectLiving from "@/assets/project-living.jpg";
 import projectBathroom from "@/assets/project-bathroom.jpg";
 import projectKitchen2 from "@/assets/project-kitchen-2.jpg";
+import projectLiving2 from "@/assets/project-living-2.jpg";
 
 const categories = ["All", "Residential", "Kitchen", "Bedroom", "Bathroom"];
 
@@ -42,7 +43,7 @@ const projects = [
     year: "2023",
   },
   {
-    image: projectLiving,
+    image: projectLiving2,
     title: "Coastal Living",
     category: "Residential",
     location: "Malibu, CA",

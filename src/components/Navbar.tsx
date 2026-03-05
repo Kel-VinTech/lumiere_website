@@ -1,20 +1,21 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Portfolio", href: "#portfolio" },
-  { name: "Testimonials", href: "#testimonials" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Services", href: "/services" },
+  { name: "Portfolio", href: "/portfolio" },
+  { name: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +24,11 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   return (
     <motion.header
@@ -37,38 +43,38 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-6 lg:px-12">
         <nav className="flex items-center justify-between">
-          {/* Logo */}
-          <a href="#home" className="flex items-center space-x-2">
+          <Link to="/" className="flex items-center space-x-2">
             <span className="font-serif text-2xl lg:text-3xl font-semibold tracking-tight text-foreground">
               Lumière
             </span>
             <span className="text-gold text-xs uppercase tracking-[0.3em] font-sans font-medium hidden sm:block">
               Interiors
             </span>
-          </a>
+          </Link>
 
-          {/* Desktop Navigation */}
           <ul className="hidden lg:flex items-center space-x-10">
             {navLinks.map((link) => (
               <li key={link.name}>
-                <a
-                  href={link.href}
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-300 tracking-wide"
+                <Link
+                  to={link.href}
+                  className={`text-sm font-medium transition-colors duration-300 tracking-wide ${
+                    location.pathname === link.href
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
                 >
                   {link.name}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
 
-          {/* CTA Button */}
           <div className="hidden lg:block">
-            <Button variant="default" size="sm" className="tracking-wide">
-              Book Consultation
+            <Button variant="default" size="sm" className="tracking-wide" asChild>
+              <Link to="/contact">Book Consultation</Link>
             </Button>
           </div>
 
-          {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="lg:hidden p-2 text-foreground"
@@ -79,7 +85,6 @@ const Navbar = () => {
         </nav>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -98,19 +103,22 @@ const Navbar = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
                   >
-                    <a
-                      href={link.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block text-lg font-serif text-foreground hover:text-gold transition-colors"
+                    <Link
+                      to={link.href}
+                      className={`block text-lg font-serif transition-colors ${
+                        location.pathname === link.href
+                          ? "text-gold"
+                          : "text-foreground hover:text-gold"
+                      }`}
                     >
                       {link.name}
-                    </a>
+                    </Link>
                   </motion.li>
                 ))}
               </ul>
               <div className="mt-8">
-                <Button variant="default" className="w-full">
-                  Book Consultation
+                <Button variant="default" className="w-full" asChild>
+                  <Link to="/contact">Book Consultation</Link>
                 </Button>
               </div>
             </div>

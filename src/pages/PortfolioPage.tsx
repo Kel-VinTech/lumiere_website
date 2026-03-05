@@ -3,13 +3,13 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import heroImage from "@/assets/hero-interior.jpg";
-import projectBedroom from "@/assets/project-bedroom.jpg";
-import projectKitchen from "@/assets/project-kitchen.jpg";
-import projectLiving from "@/assets/project-living.jpg";
-import projectBathroom from "@/assets/project-bathroom.jpg";
-import projectKitchen2 from "@/assets/project-kitchen-2.jpg";
-import projectLiving2 from "@/assets/project-living-2.jpg";
+import heroImage from "@/assets/hero-interior.webp";
+import projectBedroom from "@/assets/project-bedroom.webp";
+import projectKitchen from "@/assets/project-kitchen.webp";
+import projectLiving from "@/assets/project-living.webp";
+import projectBathroom from "@/assets/project-bathroom.webp";
+import projectKitchen2 from "@/assets/project-kitchen-2.webp";
+import projectLiving2 from "@/assets/project-living-2.webp";
 
 const categories = ["All", "Residential", "Kitchen", "Bedroom", "Bathroom"];
 

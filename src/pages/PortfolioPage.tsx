@@ -8,6 +8,7 @@ import projectBedroom from "@/assets/project-bedroom.jpg";
 import projectKitchen from "@/assets/project-kitchen.jpg";
 import projectLiving from "@/assets/project-living.jpg";
 import projectBathroom from "@/assets/project-bathroom.jpg";
+import projectKitchen2 from "@/assets/project-kitchen-2.jpg";
 
 const categories = ["All", "Residential", "Kitchen", "Bedroom", "Bathroom"];
 
@@ -48,7 +49,7 @@ const projects = [
     year: "2023",
   },
   {
-    image: projectKitchen,
+    image: projectKitchen2,
     title: "Minimalist Kitchen",
     category: "Kitchen",
     location: "San Francisco, CA",

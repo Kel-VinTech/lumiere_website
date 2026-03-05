@@ -4,8 +4,8 @@ import { useInView } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Testimonials from "@/components/Testimonials";
-import designerPortrait from "@/assets/designer-portrait.jpg";
-import heroImage from "@/assets/hero-interior.jpg";
+import designerPortrait from "@/assets/designer-portrait.webp";
+import heroImage from "@/assets/hero-interior.webp";
 
 const stats = [
   { value: "15+", label: "Years Experience" },

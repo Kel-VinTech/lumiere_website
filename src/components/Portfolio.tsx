@@ -3,10 +3,10 @@ import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import projectBedroom from "@/assets/project-bedroom.jpg";
-import projectKitchen from "@/assets/project-kitchen.jpg";
-import projectLiving from "@/assets/project-living.jpg";
-import projectBathroom from "@/assets/project-bathroom.jpg";
+import projectBedroom from "@/assets/project-bedroom.webp";
+import projectKitchen from "@/assets/project-kitchen.webp";
+import projectLiving from "@/assets/project-living.webp";
+import projectBathroom from "@/assets/project-bathroom.webp";
 
 const projects = [
   {
